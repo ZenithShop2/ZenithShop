@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Shop</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ============================================================
+   VARIABLES & RESET
+   ============================================================ */
+:root {
+    --clr-bg:        #05000f;
+    --clr-surface:   #0e0520;
+    --clr-card:      rgba(168,85,247,0.06);
+    --clr-border:    rgba(168,85,247,0.22);
+    --clr-border-h:  rgba(168,85,247,0.7);
+    --clr-purple:    #a855f7;
+    --clr-purple-lt: #c084fc;
+    --clr-purple-dk: #7c3aed;
+    --clr-green:     #22c55e;
+    --clr-green-lt:  #4ade80;
+    --clr-white:     #f3eeff;
+    --clr-muted:     #8b7da8;
+    --clr-discord:   #5865F2;
+
+    --radius-card:   22px;
+    --radius-btn:    12px;
+
+    --font-display:  'Syne', sans-serif;
+    --font-body:     'DM Sans', sans-serif;
+
+    --glow-purple:   0 0 40px rgba(168,85,247,0.45);
+    --glow-green:    0 0 20px rgba(34,197,94,0.35);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--clr-bg);
+    color: var(--clr-white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND LAYERS
+   ============================================================ */
+
+/* deep nebula */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(124,58,237,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 80%,  rgba(88,101,242,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 100% 80% at 50% 50%, rgba(5,0,15,1)        0%, transparent 100%);
+    z-index: -3;
+    pointer-events: none;
+}
+
+/* floating orb 1 */
+body::after {
+    content: "";
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.13) 0%, transparent 70%);
+    top: -200px;
+    left: -200px;
+    animation: orbFloat1 18s ease-in-out infinite;
+    z-index: -2;
+    pointer-events: none;
+}
+
+@keyframes orbFloat1 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(120px, 80px) scale(1.08); }
+    66%      { transform: translate(-60px, 140px) scale(0.95); }
+}
+
+/* floating orb 2  */
+.orb2 {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(88,101,242,0.1) 0%, transparent 70%);
+    bottom: -150px;
+    right: -150px;
+    animation: orbFloat2 22s ease-in-out infinite;
+    z-index: -2;
+    pointer-events: none;
+}
+
+@keyframes orbFloat2 {
+    0%,100% { transform: translate(0, 0); }
+    50%      { transform: translate(-100px, -80px); }
+}
+
+/* star particles */
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.stars span {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    animation: twinkle var(--dur, 4s) var(--delay, 0s) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: 0; transform: scale(1); }
+    50%      { opacity: var(--op, 0.6); transform: scale(1.4); }
+}
+
+/* ============================================================
+   NOISE OVERLAY
+   ============================================================ */
+.noise {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+    overflow: hidden;
+}
+
+/* top border beam */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--clr-purple), transparent);
+}
+
+.logo-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 28px;
+}
+
+.logo-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.25) 0%, transparent 70%);
+    animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+    from { opacity: 0.6; transform: scale(0.95); }
+    to   { opacity: 1;   transform: scale(1.05); }
+}
+
+.logo {
+    width: 110px;
+    height: 110px;
+    border-radius: 24px;
+    border: 1.5px solid var(--clr-border);
+    background: linear-gradient(135deg, #2e1065, #1e0847);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--clr-purple-lt);
+    filter: drop-shadow(0 0 30px rgba(168,85,247,0.5));
+    position: relative;
+    z-index: 1;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    cursor: default;
+    overflow: hidden;
+    text-shadow: 0 0 20px var(--clr-purple);
+}
+
+.logo:hover { transform: scale(1.06) rotate(-2deg); }
+
+/* logo shine sweep */
+.logo::after {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.18), transparent);
+    transform: skewX(-20deg);
+    animation: shine 5s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%,80%,100% { left: -60%; opacity: 0; }
+    40%          { left: 140%; opacity: 1; }
+}
+
+.site-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #e9d5ff 0%, #a855f7 40%, #c084fc 70%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 25px rgba(168,85,247,0.4));
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--clr-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+
+/* badge pill */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--clr-green-lt);
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+}
+
+.badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--clr-green);
+    box-shadow: 0 0 8px var(--clr-green);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.5); opacity: 0.6; }
+}
+
+/* Discord button */
+.discord-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 28px;
+    background: var(--clr-discord);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 30px rgba(88,101,242,0.4), 0 4px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.discord-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.discord-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 50px rgba(88,101,242,0.6), 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.discord-btn:hover::before { opacity: 1; }
+
+.discord-icon {
+    font-size: 1.2rem;
+}
+
+/* ============================================================
+   SECTION TITLE
+   ============================================================ */
+.section-header {
+    text-align: center;
+    padding: 20px 20px 10px;
+}
+
+.section-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--clr-purple);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--clr-white);
+    margin-bottom: 10px;
+}
+
+.section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--clr-purple), transparent);
+    margin: 0 auto 60px;
+    border-radius: 999px;
+}
+
+/* ============================================================
+   PRODUCTS GRID
+   ============================================================ */
+.products {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+    background: var(--clr-card);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform 0.45s cubic-bezier(.34,1.56,.64,1),
+                box-shadow 0.45s ease,
+                border-color 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+/* corner accent */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at top right, rgba(168,85,247,0.2), transparent 70%);
+    border-radius: 0 var(--radius-card) 0 100%;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow-purple);
+    border-color: var(--clr-border-h);
+}
+
+/* popular badge */
+.card.popular {
+    border-color: rgba(168,85,247,0.5);
+}
+
+.card.popular::after {
+    content: "⭐ POPULAIRE";
+    position: absolute;
+    top: 14px; left: 14px;
+    background: linear-gradient(135deg, var(--clr-purple-dk), var(--clr-purple));
+    color: white;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(168,85,247,0.4);
+}
+
+/* ============================================================
+   CARD IMAGE
+   ============================================================ */
+.card-image {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1a0540 0%, #0e0228 100%);
+}
+
+.card-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(124,58,237,0.3) 0%, transparent 70%);
+}
+
+/* animated ring */
+.card-image::after {
+    content: "";
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(168,85,247,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ringPulse 3s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1);   opacity: 0.6; }
+    50%      { transform: translate(-50%,-50%) scale(1.25); opacity: 0; }
+}
+
+/* product icon (emoji fallback when no image) */
+.prod-icon {
+    font-size: 4.5rem;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 20px rgba(168,85,247,0.6));
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card:hover .prod-icon {
+    transform: scale(1.15) translateY(-6px);
+}
+
+.card-image img {
+    max-width: 80%;
+    max-height: 180px;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    filter: drop-shadow(0 0 20px rgba(168,85,247,0.5));
+}
+
+.card:hover .card-image img {
+    transform: scale(1.1) translateY(-6px);
+}
+
+/* ============================================================
+   CARD CONTENT
+   ============================================================ */
+.card-content {
+    padding: 24px 22px 22px;
+}
+
+/* divider line in card */
+.card-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168,85,247,0.3), transparent);
+    margin-bottom: 18px;
+}
+
+.card-content h2 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--clr-white);
+    margin-bottom: 8px;
+}
+
+.card-desc {
+    font-size: 0.83rem;
+    color: var(--clr-muted);
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+/* perks list */
+.perks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.perks li {
+    font-size: 0.81rem;
+    color: #c4b5fd;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.perks li::before {
+    content: "✦";
+    color: var(--clr-purple);
+    font-size: 0.65rem;
+    flex-shrink: 0;
+}
+
+/* price row */
+.price-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.price {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--clr-green);
+    text-shadow: var(--glow-green);
+    line-height: 1;
+}
+
+.price sup {
+    font-size: 1rem;
+    font-weight: 600;
+    vertical-align: super;
+    opacity: 0.85;
+}
+
+.price-note {
+    font-size: 0.75rem;
+    color: var(--clr-muted);
+    margin-bottom: 4px;
+}
+
+/* CTA button */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: var(--radius-btn);
+    background: linear-gradient(135deg, var(--clr-purple-dk), var(--clr-purple));
+    color: white;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(168,85,247,0.5);
+}
+
+.btn:hover::before { opacity: 1; }
+
+.btn-arrow {
+    font-size: 1rem;
+    transition: transform 0.3s;
+}
+
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* ============================================================
+   TRUST BAR
+   ============================================================ */
+.trust-bar {
+    max-width: 900px;
+    margin: 0 auto 80px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.trust-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--clr-purple-lt), var(--clr-white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.trust-label {
+    font-size: 0.78rem;
+    color: var(--clr-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.trust-sep {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, transparent, var(--clr-border), transparent);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    position: relative;
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid rgba(168,85,247,0.12);
+    background: linear-gradient(0deg, rgba(10,0,24,0.9), transparent);
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--clr-purple-dk), transparent);
+}
+
+.footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--clr-purple-lt);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--clr-muted);
+    text-decoration: none;
+    font-size: 0.83rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--clr-purple-lt); }
+
+.footer-copy {
+    font-size: 0.78rem;
+    color: rgba(139,125,168,0.5);
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.22,1,.36,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* stagger delays */
+.card:nth-child(1).reveal { transition-delay: 0.05s; }
+.card:nth-child(2).reveal { transition-delay: 0.18s; }
+.card:nth-child(3).reveal { transition-delay: 0.31s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+    .trust-sep { display: none; }
+    .site-title { letter-spacing: 2px; }
+    .products { padding-bottom: 50px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- decorative elements -->
+<div class="orb2"></div>
+<div class="noise"></div>
+<div class="stars" id="stars"></div>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <div class="logo-wrap">
+        <div class="logo"><img src="logo.png" alt="Zenith Shop" style="width:80%;height:80%;object-fit:contain;border-radius:12px;"></div>
+    </div>
+
+    <h1 class="site-title">ZENITH SHOP</h1>
+    <p class="subtitle">Nitro · Boosts · Discord Premium</p>
+
+    <div style="display:flex; justify-content:center; margin-bottom:28px;">
+        <span class="badge">
+            <span class="badge-dot"></span>
+            Shop en ligne · Livraison instantanée
+        </span>
+    </div>
+
+
+</header>
+
+<!-- ========== SECTION HEADER ========== -->
+<div class="section-header reveal">
+    <span class="section-label">Catalogue</span>
+    <h2 class="section-title">Nos produits</h2>
+    <div class="section-divider"></div>
+</div>
+
+<!-- ========== PRODUCTS ========== -->
+<section class="products">
+
+    <!-- CARD 1 -->
+    <div class="card reveal">
+        <div class="card-image">
+            <img src="nitro1.png" alt="Nitro 1 Mois">
+        </div>
+        <div class="card-content">
+            <div class="card-divider"></div>
+            <h2>Nitro Boost — 1 Mois</h2>
+            <p class="card-desc">Profitez de toutes les fonctionnalités Nitro pendant un mois complet.</p>
+            <ul class="perks">
+                <li>Emojis animés partout</li>
+                <li>Upload fichiers jusqu'à 500 Mo</li>
+                <li>Profil personnalisé</li>
+            </ul>
+            <div class="price-row">
+                <div class="price"><sup>€</sup>2,50</div>
+                <span class="price-note">/ mois</span>
+            </div>
+            <a class="btn" href="https://discord.gg/jANykQHfFy" target="_blank">
+                <span class="discord-icon">💬</span>
+                Commander sur Discord
+                <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CARD 2 — popular -->
+    <div class="card popular reveal">
+        <div class="card-image">
+            <img src="nitro3.png" alt="Nitro 3 Mois">
+        </div>
+        <div class="card-content">
+            <div class="card-divider"></div>
+            <h2>Nitro Boost — 3 Mois</h2>
+            <p class="card-desc">La formule la plus choisie. Meilleur rapport qualité / prix.</p>
+            <ul class="perks">
+                <li>Tout inclus 1 mois ×3</li>
+                <li>Économie de 50 centimes</li>
+                <li>Livraison prioritaire</li>
+            </ul>
+            <div class="price-row">
+                <div class="price"><sup>€</sup>6,50</div>
+                <span class="price-note">/ 3 mois</span>
+            </div>
+            <a class="btn" href="https://discord.gg/jANykQHfFy" target="_blank">
+                <span class="discord-icon">💬</span>
+                Commander sur Discord
+                <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card reveal">
+        <div class="card-image">
+            <img src="boost.png" alt="Boost Serveur">
+        </div>
+        <div class="card-content">
+            <div class="card-divider"></div>
+            <h2>Boost Serveur</h2>
+            <p class="card-desc">Booste ton serveur Discord et débloque des perks exclusifs pour tous.</p>
+            <ul class="perks">
+                <li>Audio amélioré 384 kbps</li>
+                <li>Émojis serveur animés</li>
+                <li>Bannière & splash screen</li>
+            </ul>
+            <div class="price-row">
+                <div class="price"><sup>€</sup>1,50</div>
+                <span class="price-note">/ unité</span>
+            </div>
+            <a class="btn" href="https://discord.gg/jANykQHfFy" target="_blank">
+                <span class="discord-icon">💬</span>
+                Commander sur Discord
+                <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<!-- ========== TRUST BAR ========== -->
+<div class="trust-bar reveal">
+    <div class="trust-item">
+        <span class="trust-number">⚡</span>
+        <span class="trust-label">Livraison instantanée</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+        <span class="trust-number">24/7</span>
+        <span class="trust-label">Support Discord</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+        <span class="trust-number">100%</span>
+        <span class="trust-label">Sécurisé</span>
+    </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="footer-logo">ZENITH SHOP</div>
+    <nav class="footer-links">
+        <a href="https://discord.gg/jANykQHfFy" target="_blank">Discord</a>
+    </nav>
+    <p class="footer-copy">© 2026 Zenith Shop — Tous droits réservés</p>
+</footer>
+
+<!-- ========== JS ========== -->
+<script>
+
+/* --- Generate star particles --- */
+(function () {
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+        const s = document.createElement('span');
+        s.style.left   = Math.random() * 100 + '%';
+        s.style.top    = Math.random() * 100 + '%';
+        s.style.setProperty('--dur',   (3 + Math.random() * 5) + 's');
+        s.style.setProperty('--delay', (Math.random() * 6) + 's');
+        s.style.setProperty('--op',    (0.3 + Math.random() * 0.7).toFixed(2));
+        container.appendChild(s);
+    }
+})();
+
+/* --- Scroll reveal --- */
+(function () {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
+
+</script>
+
+</body>
+</html>
