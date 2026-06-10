@@ -368,9 +368,45 @@ header::before {
     max-width: 1120px;
     margin: 0 auto;
     padding: 0 24px 80px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 28px;
+}
+
+.products .card {
+    width: 340px;
+    flex: 0 0 340px;
+}
+
+@media (max-width: 740px) {
+    .products {
+        gap: 14px;
+        padding: 0 12px 60px;
+    }
+    .products .card {
+        width: calc(50% - 7px);
+        flex: 0 0 calc(50% - 7px);
+        min-width: 0;
+    }
+    .card-image {
+        height: 140px;
+    }
+    .card-content {
+        padding: 14px;
+    }
+    .card-content h2 {
+        font-size: 0.9rem;
+    }
+    .card-desc {
+        font-size: 0.75rem;
+    }
+    .perks {
+        font-size: 0.72rem;
+    }
+    .price {
+        font-size: 2rem;
+    }
 }
 
 /* ============================================================
@@ -724,6 +760,78 @@ footer::before {
 }
 
 /* ============================================================
+   CATEGORY TABS
+   ============================================================ */
+.tabs-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 0 24px 40px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    background: rgba(168,85,247,0.06);
+    border: 1px solid var(--clr-border);
+    border-radius: 18px;
+    padding: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: var(--clr-muted);
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+}
+
+.tab:hover {
+    color: var(--clr-purple-lt);
+    background: rgba(168,85,247,0.1);
+}
+
+.tab.active {
+    background: linear-gradient(135deg, var(--clr-purple-dk), var(--clr-purple));
+    color: white;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.45);
+}
+
+.tab-icon {
+    font-size: 1rem;
+}
+
+/* Tab panels */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: grid;
+}
+
+/* stagger delays for tab panels */
+.tab-panel .card:nth-child(1).reveal { transition-delay: 0.05s; }
+.tab-panel .card:nth-child(2).reveal { transition-delay: 0.18s; }
+.tab-panel .card:nth-child(3).reveal { transition-delay: 0.31s; }
+
+@media (max-width: 600px) {
+    .tab { padding: 9px 14px; font-size: 0.78rem; }
+    .tab-icon { display: none; }
+}
+
+/* ============================================================
    SCROLL REVEAL
    ============================================================ */
 .reveal {
@@ -787,25 +895,42 @@ footer::before {
     <div class="section-divider"></div>
 </div>
 
-<!-- ========== PRODUCTS ========== -->
-<section class="products">
+<!-- ========== CATEGORY TABS ========== -->
+<div class="tabs-wrap reveal">
+    <div class="tabs">
+        <button class="tab active" data-tab="promo">
+            <span class="tab-icon">🎟️</span>
+            Nitro Promo Codes
+        </button>
+        <button class="tab" data-tab="gift">
+            <span class="tab-icon">🎁</span>
+            Nitro Gift Links
+        </button>
+        <button class="tab" data-tab="boost">
+            <span class="tab-icon">🚀</span>
+            Boost Server
+        </button>
+    </div>
+</div>
 
-    <!-- CARD 1 -->
+<!-- ========== TAB: NITRO PROMO CODES ========== -->
+<section class="products tab-panel active" id="tab-promo">
+
     <div class="card reveal">
         <div class="card-image">
-            <img src="nitro1.png" alt="Nitro 1 Mois">
+            <img src="nitro1.png" alt="Nitro Promo 1 Mois">
         </div>
         <div class="card-content">
             <div class="card-divider"></div>
-            <h2>Nitro Boost — 1 Mois</h2>
-            <p class="card-desc">Profitez de toutes les fonctionnalités Nitro pendant un mois complet.</p>
+            <h2>Promo Code — 1 Mois</h2>
+            <p class="card-desc">Code promo Nitro activable directement sur votre compte Discord.</p>
             <ul class="perks">
                 <li>Emojis animés partout</li>
                 <li>Upload fichiers jusqu'à 500 Mo</li>
                 <li>Profil personnalisé</li>
             </ul>
             <div class="price-row">
-                <div class="price"><sup>€</sup>2</div>
+                <div class="price"><sup>€</sup>0,95</div>
                 <span class="price-note">/ mois</span>
             </div>
             <a class="btn" href="https://discord.gg/jANykQHfFy" target="_blank">
@@ -816,14 +941,13 @@ footer::before {
         </div>
     </div>
 
-    <!-- CARD 2 — popular -->
     <div class="card popular reveal">
         <div class="card-image">
-            <img src="nitro3.png" alt="Nitro 3 Mois">
+            <img src="nitro3.png" alt="Nitro Promo 3 Mois">
         </div>
         <div class="card-content">
             <div class="card-divider"></div>
-            <h2>Nitro Boost — 3 Mois</h2>
+            <h2>Promo Code — 3 Mois</h2>
             <p class="card-desc">La formule la plus choisie. Meilleur rapport qualité / prix.</p>
             <ul class="perks">
                 <li>Tout inclus 1 mois ×3</li>
@@ -831,7 +955,7 @@ footer::before {
                 <li>Livraison prioritaire</li>
             </ul>
             <div class="price-row">
-                <div class="price"><sup>€</sup>6</div>
+                <div class="price"><sup>€</sup>1,85</div>
                 <span class="price-note">/ 3 mois</span>
             </div>
             <a class="btn" href="https://discord.gg/jANykQHfFy" target="_blank">
@@ -842,22 +966,58 @@ footer::before {
         </div>
     </div>
 
-    <!-- CARD 3 -->
+
+</section>
+
+<!-- ========== TAB: NITRO GIFT LINKS ========== -->
+<section class="products tab-panel" id="tab-gift">
+
     <div class="card reveal">
         <div class="card-image">
-            <img src="boost.png" alt="Boost Serveur">
+            <img src="nitro1.png" alt="Gift Link 1 Mois">
         </div>
         <div class="card-content">
             <div class="card-divider"></div>
-            <h2>Boost Serveur</h2>
-            <p class="card-desc">Booste ton serveur Discord et débloque des perks exclusifs pour tous.</p>
+            <h2>Gift Link — 1 Mois</h2>
+            <p class="card-desc">Lien cadeau Nitro à offrir ou à activer immédiatement sur n'importe quel compte.</p>
             <ul class="perks">
-                <li>Audio amélioré 384 kbps</li>
-                <li>Émojis serveur animés</li>
-                <li>Bannière & splash screen</li>
+                <li>Lien unique et sécurisé</li>
+                <li>Offrir à un ami facilement</li>
+                <li>Activation instantanée</li>
             </ul>
             <div class="price-row">
-                <div class="price"><sup>€</sup>1,50</div>
+                <div class="price"><sup>€</sup>4,50</div>
+                <span class="price-note">/ mois</span>
+            </div>
+            <a class="btn" href="https://discord.gg/jANykQHfFy" target="_blank">
+                <span class="discord-icon">💬</span>
+                Commander sur Discord
+                <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+
+
+</section>
+
+<!-- ========== TAB: BOOST SERVER ========== -->
+<section class="products tab-panel" id="tab-boost">
+
+    <div class="card reveal">
+        <div class="card-image">
+            <img src="boost.png" alt="Boost x1">
+        </div>
+        <div class="card-content">
+            <div class="card-divider"></div>
+            <h2>Boost Serveur — ×1</h2>
+            <p class="card-desc">Un boost pour améliorer les fonctionnalités de ton serveur Discord.</p>
+            <ul class="perks">
+                <li>Audio amélioré 128 kbps</li>
+                <li>Émojis serveur personnalisés</li>
+                <li>+50 slots d'émojis</li>
+            </ul>
+            <div class="price-row">
+                <div class="price"><sup>€</sup>1,00</div>
                 <span class="price-note">/ unité</span>
             </div>
             <a class="btn" href="https://discord.gg/jANykQHfFy" target="_blank">
@@ -867,6 +1027,7 @@ footer::before {
             </a>
         </div>
     </div>
+
 
 </section>
 
@@ -926,6 +1087,31 @@ footer::before {
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
+
+/* --- Tab switching --- */
+(function () {
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+
+            tabs.forEach(t => t.classList.remove('active'));
+            panels.forEach(p => p.classList.remove('active'));
+
+            tab.classList.add('active');
+            const panel = document.getElementById('tab-' + target);
+            panel.classList.add('active');
+
+            // re-trigger reveal on newly visible cards
+            panel.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) el.classList.add('visible');
+            });
+        });
+    });
 })();
 
 </script>
